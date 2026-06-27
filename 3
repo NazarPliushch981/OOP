@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Повний код (1 + 2 + 3)</title>
+</head>
+<body>
+
+    <script>
+        class PrintMachine {
+            constructor(size, color, family) {
+                this.size = size;
+                this.color = color;
+                this.family = family;
+            }
+            print(text) {
+                document.write(`<p style="font-size: ${this.size}; color: ${this.color}; font-family: ${this.family};">${text}</p>`);
+            }
+        }
+
+        class News {
+            constructor(title, text, tags, date) {
+                this.title = title;
+                this.text = text;
+                this.tags = tags;
+                this.date = new Date(date);
+            }
+
+            getDateString() {
+                let now = new Date();
+                let diffTime = now - this.date;
+                let diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+                if (diffDays < 1) {
+                    return "сьогодні";
+                } else if (diffDays < 7) {
+                    return diffDays + " days ago";
+                } else {
+                    let d = this.date.getDate();
+                    let m = this.date.getMonth() + 1;
+                    let y = this.date.getFullYear();
+                    if (d < 10) d = "0" + d;
+                    if (m < 10) m = "0" + m;
+                    return `${d}.${m}.${y}`;
+                }
+            }
+
+            print() {
+                let dateStr = this.getDateString();
+                let tagsStr = this.tags.map(t => "#" + t).join(" ");
+                document.write(`
+                    <div style="font-family: sans-serif; margin-bottom: 30px;">
+                        <h2 style="margin-bottom: 5px;">${this.title}</h2>
+                        <p style="color: gray; margin-top: 0; font-size: 14px;">${dateStr}</p>
+                        <p>${this.text}</p>
+                        <p style="color: blue; font-size: 14px;">${tagsStr}</p>
+                    </div>
+                `);
+            }
+        }
+
+        class NewsFeed {
+            constructor() {
+                this.newsArray = [];
+            }
+
+            // get-властивість
+            get count() {
+                return this.newsArray.length;
+            }
+
+            addNews(newsObj) {
+                this.newsArray.push(newsObj);
+            }
+
+            deleteNews(title) {
+                this.newsArray = this.newsArray.filter(item => item.title !== title);
+            }
+
+            printAll() {
+                this.newsArray.forEach(item => item.print());
+            }
+
+            sortByDate() {
+                this.newsArray.sort((a, b) => b.date - a.date);
+            }
+
+            searchByTag(tag) {
+                return this.newsArray.filter(item => item.tags.includes(tag));
+            }
+        }
+
+        let feed = new NewsFeed();
+
+        let news1 = new News("Стара новина", "Якийсь текст...", ["js", "code"], "2026-05-10");
+        let news2 = new News("Нова новина", "Текст про сьогодні...", ["news", "js"], "2026-06-27");
+        let news3 = new News("Ще одна новина", "Текст про спорт...", ["sport"], "2026-06-20");
+
+        feed.addNews(news1);
+        feed.addNews(news2);
+        feed.addNews(news3);
+
+        console.log("Кількість новин у стрічці: " + feed.count);
+
+        feed.sortByDate(); 
+
+        feed.printAll();
+
+        let found = feed.searchByTag("js");
+        console.log("Знайдено новин з тегом #js: ", found);
+    </script>
+    
+</body>
+</html>
