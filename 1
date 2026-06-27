@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 1</title>
+</head>
+<body>
+
+    <script>
+        class PrintMachine {
+            constructor(size, color, family) {
+                this.size = size;
+                this.color = color;
+                this.family = family;
+            }
+
+            print(text) {
+                document.write(`<p style="font-size: ${this.size}; color: ${this.color}; font-family: ${this.family};">${text}</p>`);
+            }
+        }
+
+        let masina = new PrintMachine("24px", "red", "Arial");
+        masina.print(" це той текст");
+    </script>
+    
+</body>
+</html>
