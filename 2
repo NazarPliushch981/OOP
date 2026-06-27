@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 1 + 2</title>
+</head>
+<body>
+
+    <script>
+        class PrintMachine {
+            constructor(size, color, family) {
+                this.size = size;
+                this.color = color;
+                this.family = family;
+            }
+            print(text) {
+                document.write(`<p style="font-size: ${this.size}; color: ${this.color}; font-family: ${this.family};">${text}</p>`);
+            }
+        }
+
+        class News {
+            constructor(title, text, tags, date) {
+                this.title = title;
+                this.text = text;
+                this.tags = tags;
+                this.date = new Date(date);
+            }
+
+            getDateString() {
+                let now = new Date();
+                let diffTime = now - this.date;
+                let diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+                if (diffDays < 1) {
+                    return "сьогодні";
+                } else if (diffDays < 7) {
+                    return diffDays + " days ago"; // або "днів тому"
+                } else {
+                    let d = this.date.getDate();
+                    let m = this.date.getMonth() + 1;
+                    let y = this.date.getFullYear();
+                    if (d < 10) d = "0" + d;
+                    if (m < 10) m = "0" + m;
+                    return `${d}.${m}.${y}`;
+                }
+            }
+
+            print() {
+                let dateStr = this.getDateString();
+                let tagsStr = this.tags.map(t => "#" + t).join(" ");
+
+                document.write(`
+                    <div style="font-family: sans-serif; margin-bottom: 30px;">
+                        <h2 style="margin-bottom: 5px;">${this.title}</h2>
+                        <p style="color: gray; margin-top: 0; font-size: 14px;">${dateStr}</p>
+                        <p>${this.text}</p>
+                        <p style="color: blue; font-size: 14px;">${tagsStr}</p>
+                    </div>
+                `);
+            }
+        }
+        let n1 = new News(
+            "What is Lorem Ipsum?", 
+            "Lorem Ipsum is simply dummy text of the printing and typesetting industry...", 
+            ["lorem", "ipsum", "text"], 
+            "2026-06-25" 
+        );
+        n1.print();
+    </script>
+    
+</body>
+</html>
